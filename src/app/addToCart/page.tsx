@@ -1,32 +1,64 @@
 "use client";
-import React, { useEffect, useState } from 'react';
-import { useCart } from '@/context/CartContext';
-import { Button, Card } from 'flowbite-react';
-import Link from 'next/link';
-import axios from 'axios';
-import Image from 'next/image';
+
+import React, { useEffect, useState } from "react";
+import { useCart } from "@/context/CartContext";
+import { Button, Card } from "flowbite-react";
+import Link from "next/link";
+import axios from "axios";
+import Image from "next/image";
+import { loadStripe } from "@stripe/stripe-js";
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
 
 const CartPage: React.FC = () => {
   const { cart, subTotal, removeFromCart, clearCart } = useCart();
   const [cartItems, setCartItems] = useState<{ [key: string]: any }>({});
 
   useEffect(() => {
-    console.log(cart);  // Log cart data to ensure it is populated correctly
-    setCartItems(cart); // Set the cart items in state
+    setCartItems(cart);
   }, [cart]);
 
+  
   const paymentMethod = async (e: any) => {
     e.preventDefault();
     try {
-      const res = await axios.post('/api/payment', { subTotal });
+      const res = await axios.post("/api/payment", { subTotal });
       const approvalUrl = res.data.approvalUrl;
       if (approvalUrl) {
         window.location.href = approvalUrl;
       } else {
-        console.error('No approval URL returned');
+        console.error("No approval URL returned");
       }
     } catch (error) {
-      console.error('Error initiating payment:', error);
+      console.error("Error initiating payment:", error);
+    }
+  };
+
+
+  const handleStripePayment = async () => {
+    const stripe = await stripePromise;
+
+ 
+    const items = Object.keys(cartItems).map((key) => {
+      const item = cartItems[key];
+      return {
+        subjectName: item.subjectName,
+        price: item.price,
+        qty: item.qty,
+      };
+    });
+
+    try {
+      const res = await axios.post("/api/stripe-payment", { items });
+      if (res.data.url) {
+        window.location.href = res.data.url;
+      } else {
+        console.error("Stripe session creation failed", res.data);
+        alert("Payment failed. Please try again.");
+      }
+    } catch (err) {
+      console.error("Stripe payment error:", err);
+      alert("Payment failed. Please try again.");
     }
   };
 
@@ -39,20 +71,28 @@ const CartPage: React.FC = () => {
         <div className="space-y-8">
           {Object.keys(cartItems).map((itemCode) => {
             const item = cartItems[itemCode];
-            const articleLink = item.type === 'book' ? `/bookPage/${item.itemCode}` : `/NotesPage/${item.itemCode}`;
+            const articleLink =
+              item.type === "book" ? `/bookPage/${item.itemCode}` : `/NotesPage/${item.itemCode}`;
             return (
-              <Card key={itemCode} className="bg-white p-6 rounded-lg shadow-xl border border-gray-300">
+              <Card
+                key={itemCode}
+                className="bg-white p-6 rounded-lg shadow-xl border border-gray-300"
+              >
                 <div className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-6">
                   <div className="flex-shrink-0 w-full md:w-1/4">
                     <Image
                       src={item.image}
                       alt={`${item.subjectName} cover image`}
-                      className="w-full h-48 object-cover rounded-lg shadow-md"
+                      width={300}
+                      height={200}
+                      className="object-cover rounded-lg shadow-md"
                     />
                   </div>
                   <div className="flex-1">
                     <h2 className="text-2xl font-medium text-gray-900">{item.subjectName}</h2>
-                    <p className="text-gray-600">Board: {item.boardName}, Class: {item.className}, Type: {item.type}</p>
+                    <p className="text-gray-600">
+                      Board: {item.boardName}, Class: {item.className}, Type: {item.type}
+                    </p>
                     <p className="text-xl font-semibold text-gray-900">Price: Rs {item.price}</p>
                     <p className="text-lg text-gray-600">Quantity: {item.qty}</p>
                     <div className="flex space-x-4 mt-4">
@@ -97,7 +137,14 @@ const CartPage: React.FC = () => {
                 onClick={paymentMethod}
                 className="px-6 py-3 text-lg bg-blue-600 hover:bg-blue-700 transition-colors duration-300"
               >
-                Buy Now
+                Pay with PayPal
+              </Button>
+              <Button
+                color="dark"
+                onClick={handleStripePayment}
+                className="px-6 py-3 text-lg bg-gray-800 hover:bg-gray-900 transition-colors duration-300"
+              >
+                Pay with Stripe
               </Button>
             </div>
           </div>

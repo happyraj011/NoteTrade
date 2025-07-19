@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
         payment_method: 'paypal',
       },
       redirect_urls: {
-        return_url: '/',
+        return_url: '/payment-success',
         cancel_url: '/addToCart',
       },
       transactions: [
