@@ -2,7 +2,7 @@ import dbConnect from "@/lib/dbConnect.js"
 import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs"
 import User from "@/model/User";
-import jwt from "jsonwebtoken";
+import { signToken } from "@/helpers/signToken";
 
 export async function POST(request:NextRequest) {
   await dbConnect();
@@ -32,7 +32,7 @@ export async function POST(request:NextRequest) {
     })
 
     await newUser.save();
-    const token=jwt.sign({id:newUser._id,username:newUser.username,email:newUser.email},process.env.TOKEN_SECRET!,{expiresIn:"1d"});
+    const token=await signToken({id:String(newUser._id),username:newUser.username,email:newUser.email});
     const response=NextResponse.json({
         success:true,
         message:"signup successfully"
