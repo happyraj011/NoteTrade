@@ -14,14 +14,11 @@ export default function FooterCom() {
           <div className="flex items-center space-x-4 justify-center md:justify-start">
             <Link href="/" className="flex items-center space-x-4 group">
               <FaBook
-                className="text-indigo-500 group-hover:text-pink-500 transition-colors duration-300"
+                className="text-indigo-600 group-hover:text-indigo-600 transition-colors duration-300"
                 size={48} // Enlarged size
               />
               <span
-                className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-orange-500 via-yellow-400 to-red-500 
-                bg-clip-text text-transparent group-hover:bg-gradient-to-r 
-                group-hover:from-purple-500 group-hover:via-pink-500 group-hover:to-indigo-500 
-                transition-all duration-300"
+                className="text-2xl sm:text-4xl font-bold text-indigo-600 transition-colors duration-300 group-hover:text-indigo-500"
               >
                 Note<span className="font-extrabold">Trade</span>
               </span>
@@ -94,7 +91,7 @@ export default function FooterCom() {
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center">
           <Footer.Copyright
             href="#"
-            by="Expiry Notifier"
+            by="NoteTrade"
             year={new Date().getFullYear()}
             className="text-gray-400 text-sm"
           />

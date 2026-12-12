@@ -9,9 +9,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request:NextRequest) {
     try {
-         dbConnect();
+         await dbConnect();
         const reqBody=await request.json();
         const {email,password}=reqBody;
+        if(!email || !password){
+            return NextResponse.json({success:false,message:"Email and password are required"},{status:400});
+        }
         const validUser=await User.findOne({email});
         if(!validUser){
             return NextResponse.json(
@@ -47,8 +50,10 @@ export async function POST(request:NextRequest) {
             success: true,
         })
         response.cookies.set('token', token, {
-            httpOnly: true, 
-            
+            httpOnly: true,
+            path: '/',
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 24,
         })
  
         return response;

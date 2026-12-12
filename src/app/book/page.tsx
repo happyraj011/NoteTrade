@@ -2,7 +2,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import ProductCard from "@/components/productBookCard";
-import { Button, Select } from "flowbite-react";
+import { Select } from "flowbite-react";
 
 interface Product {
   _id: string;
@@ -69,7 +69,7 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between bg-gradient-to-r from-blue-50 via-gray-100 to-gray-200 p-8 sm:p-8">
+    <main className="flex min-h-screen flex-col items-center justify-between p-2 sm:p-4">
       <div className="w-full sm:w-auto mb-8">
         <div className="flex flex-col sm:flex-row justify-between gap-6">
           <div className="relative w-full sm:w-1/2">
@@ -102,14 +102,12 @@ export default function Home() {
             </Select>
           </div>
 
-          <Button
-            gradientDuoTone="purpleToPink"
+          <button
             onClick={handleSubmit}
             disabled={loading}
-            className="self-center w-full sm:w-auto text-white font-semibold shadow-md hover:bg-gradient-to-r hover:from-indigo-600 hover:to-purple-600 transition duration-300 ease-in-out"
-          >
+            className="btn-primary self-center w-full sm:w-auto">
             {loading ? 'Filtering...' : 'Filter'}
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -128,7 +126,7 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <p className="text-center text-lg font-semibold text-gray-700 bg-gradient-to-r from-gray-100 via-gray-200 to-gray-300 border border-gray-400 rounded-2xl p-6 shadow-lg animate-pulse">
+            <p className="text-center text-lg font-semibold text-slate-600 bg-white border border-slate-200 rounded-2xl p-6">
               No products available. Please try a different filter.
             </p>
           )}

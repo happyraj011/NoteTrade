@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 
 export async function POST(request:NextRequest) {
-  dbConnect();
+  await dbConnect();
   try {
     const reqBody=await request.json();
     if(!reqBody.boardName ||  !reqBody.className  ||  !reqBody.score ||  !reqBody.subjectName  ||   !reqBody.price ||  !reqBody.content ){

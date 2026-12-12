@@ -1,161 +1,123 @@
 "use client";
-
 import axios from "axios";
 import { Badge, Button, Tooltip, Card } from "flowbite-react";
 import Link from "next/link";
+import DOMPurify from "dompurify";
 import React, { useEffect, useState } from "react";
 
 
-interface Book {
+interface Notes {
   image: string;
   boardName: string;
   className: string;
   subjectName: string;
   price: string;
   score: string;
+  certificate: string;
   createdAt: string;
   content: string;
   slug: string;
-  certificate: string;
 }
 
-interface BookPageProps {
-  params: {
-    slug: string;
-  };
-}
-
-const BookPage: React.FC<BookPageProps> = ({ params }) => {
-  const [notes, setNotes] = useState<Book | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+const NotesPage = ({ params }: any) => {
+  const [notes, setNotes] = useState<Notes | null>(null);
   const slug = params.slug;
 
   useEffect(() => {
     if (slug) {
-      const fetchBook = async () => {
+      const fetchNotes = async () => {
         try {
           const res = await axios.post(`/api/getNotes?slug=${slug}`);
           setNotes(res.data.message[0]);
-          setLoading(false);
         } catch (error: any) {
           console.log(error.message);
-          setLoading(false);
         }
       };
-      fetchBook();
+      fetchNotes();
     }
   }, [slug]);
 
-  // Null check before rendering content
-  if (!notes) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="text-xl text-purple-600">Loading your book...</div>
-      </div>
-    );
-  }
-
-  const handleDownloadCertificate = () => {
-    const certificateUrl = notes.certificate;
-    window.open(certificateUrl, '_blank');
-  };
+  if (!notes) return <div className="text-center mt-20 text-lg text-slate-800">Loading your notes...</div>;
 
   return (
-    <main className="p-6 flex flex-col max-w-4xl mx-auto min-h-screen bg-gradient-to-r from-blue-200 via-orange-200 to-purple-200">
-      {/* Header Section */}
+    <main className="p-6 flex flex-col max-w-4xl mx-auto min-h-screen bg-slate-50">
       <div className="flex justify-between items-center mb-6">
-        <Link href={`/search?category=${notes.subjectName}`}>
-          <Button
-            pill
-            size="sm"
-            className="text-sm bg-gradient-to-r from-blue-400 to-blue-600 text-white shadow-lg hover:scale-105 transform transition-all duration-200"
-          >
+        <Link href={`/notes`}>
+          <Button pill size="sm" className="text-sm bg-indigo-600
+           hover:bg-indigo-700 text-white">
             📚 {notes.subjectName}
           </Button>
         </Link>
-        <Badge
-          color="warning"
-          size="sm"
-          className="text-sm bg-gradient-to-r from-yellow-400 to-yellow-600 text-white shadow-lg"
-        >
+        <Badge color="warning" size="sm" className="text-sm bg-indigo-50 text-indigo-700">
           🆕 New
         </Badge>
       </div>
 
-      {/* Book Card */}
-      <Card
-        imgSrc={notes.image}
-        imgAlt={`${notes.subjectName} cover`}
-        className="mt-5 p-3 w-full object-cover rounded-lg shadow-2xl border border-gray-300 bg-white hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+      <Card 
+        imgSrc={notes.image} 
+        imgAlt={`${notes.subjectName} cover`} 
+        className="mt-5 p-3 w-full object-cover rounded-lg shadow-lg border border-slate-200 bg-white"
       >
-        <h2 className="text-3xl font-extrabold text-center mt-4 text-blue-800">
-          {notes.subjectName}
-        </h2>
+        <h2 className="text-2xl font-extrabold text-center mt-4 text-slate-800">{notes.subjectName}</h2>
       </Card>
 
-      {/* Book Metadata */}
-      <div className="flex justify-between p-3 border-b border-gray-300 mx-auto w-full max-w-2xl text-sm mt-5 text-gray-600">
+      <div className="flex justify-between p-3 border-b border-slate-200 mx-auto w-full max-w-2xl text-sm mt-5 text-slate-600">
         <span>🗓 {new Date(notes.createdAt).toLocaleDateString()}</span>
         <Tooltip content="Estimated reading time">
           <span className="italic">⏱ {Math.ceil(notes.content.length / 1000)} mins read</span>
         </Tooltip>
       </div>
 
-      {/* Book Details Section */}
-      <section className="flex flex-col p-6 mt-4 max-w-2xl mx-auto w-full bg-white rounded-xl shadow-xl border border-gray-300">
-        <h3 className="text-3xl font-extrabold mb-4 text-center text-blue-700">
-          📖 Book Details
-        </h3>
-
+      <section className="flex flex-col p-6 mt-4 max-w-2xl mx-auto w-full bg-white rounded-xl shadow-lg border border-slate-200">
+        <h3 className="text-2xl font-bold mb-4 text-center text-slate-700">📖 Notes Details</h3>
+        
         <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="p-4 bg-gradient-to-r from-blue-100 to-blue-300 rounded-lg shadow-inner text-blue-800 hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+          <div className="p-4 bg-slate-100 rounded-lg shadow-inner text-slate-800">
             <p className="text-lg font-semibold">
               <strong>Board:</strong> {notes.boardName}
             </p>
           </div>
-          <div className="p-4 bg-gradient-to-r from-orange-100 to-orange-300 rounded-lg shadow-inner text-orange-800 hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+          <div className="p-4 bg-slate-100 rounded-lg shadow-inner text-slate-800">
             <p className="text-lg font-semibold">
               <strong>Class:</strong> {notes.className}
             </p>
           </div>
-          <div className="p-4 bg-gradient-to-r from-purple-100 to-purple-300 rounded-lg shadow-inner text-purple-800 hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+          <div className="p-4 bg-slate-100 rounded-lg shadow-inner text-slate-800">
             <p className="text-lg font-semibold">
               <strong>Price:</strong> ₹ {notes.price}
             </p>
           </div>
-          <div className="p-4 bg-gradient-to-r from-pink-100 to-pink-300 rounded-lg shadow-inner text-pink-800 hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+          <div className="p-4 bg-slate-100 rounded-lg shadow-inner text-slate-800">
             <p className="text-lg font-semibold">
               <strong>Score:</strong> {notes.score}%
             </p>
           </div>
         </div>
 
-        <div className="mt-4 text-gray-700 leading-relaxed">
-          <h4 className="text-2xl font-bold mb-2 text-blue-800">
-            📝 About the Book
-          </h4>
-          <div
-            className="p-5 bg-gray-100 rounded-lg shadow-inner text-gray-700"
-            dangerouslySetInnerHTML={{
-              __html: notes.content,
-            }}
+        <div className="mt-4 text-slate-700 leading-relaxed">
+          <h4 className="text-xl font-bold mb-2">📝 About the Notes</h4>
+          <div 
+            className="p-5 bg-slate-50 rounded-lg shadow-inner text-slate-700" 
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(notes.content) }}
           ></div>
         </div>
       </section>
 
-      <section className="flex flex-col p-5 mt-4 max-w-2xl mx-auto w-full bg-white rounded-lg shadow-lg">
-        <h3 className="text-2xl font-bold mb-4 text-center">Certificate</h3>
-        <p className="text-lg text-center mb-4">Download your certificate for completing these notes.</p>
-        <Button
-          color="blue"
-          onClick={handleDownloadCertificate}
-          className="self-center bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg hover:scale-105 transform transition-all duration-200"
+      <section className="flex flex-col p-6 mt-4 max-w-2xl mx-auto w-full bg-white rounded-xl shadow-lg border border-slate-200">
+        <h3 className="text-2xl font-bold mb-2 text-center text-slate-700">🎓 Certificate</h3>
+        <p className="text-center text-slate-600 mb-4">View the certificate that comes with these notes.</p>
+        <a
+          href={notes.certificate}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary self-center"
         >
-          Download Certificate
-        </Button>
+          View Certificate
+        </a>
       </section>
+
     </main>
   );
 };
 
-export default BookPage;
+export default NotesPage;

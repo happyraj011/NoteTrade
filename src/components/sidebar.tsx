@@ -1,85 +1,70 @@
 "use client";
 
-import { Sidebar } from "flowbite-react";
-import {
-  HiArrowSmRight,
-  HiChartPie,
-  HiInbox,
-  HiOutlineMinusSm,
-  HiOutlinePlusSm,
-  HiShoppingBag,
-  HiTable,
-  HiUser,
-} from "react-icons/hi";
-import { twMerge } from "tailwind-merge";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { HiHome, HiBookOpen, HiDocumentText, HiPlusCircle, HiCollection, HiShoppingCart, HiUser } from "react-icons/hi";
+import type { IconType } from "react-icons";
+
+const sections: { title: string; links: { href: string; label: string; icon: IconType }[] }[] = [
+  {
+    title: "Browse",
+    links: [
+      { href: "/", label: "Home", icon: HiHome },
+      { href: "/book", label: "Books", icon: HiBookOpen },
+      { href: "/notes", label: "Notes", icon: HiDocumentText },
+    ],
+  },
+  {
+    title: "Sell",
+    links: [
+      { href: "/addBook", label: "Add Book", icon: HiPlusCircle },
+      { href: "/addNotes", label: "Add Notes", icon: HiPlusCircle },
+    ],
+  },
+  {
+    title: "My account",
+    links: [
+      { href: "/ownBook", label: "My Books", icon: HiCollection },
+      { href: "/ownNotes", label: "My Notes", icon: HiCollection },
+      { href: "/addToCart", label: "Cart", icon: HiShoppingCart },
+      { href: "/profile", label: "Profile", icon: HiUser },
+    ],
+  },
+];
 
 export default function DashBoard() {
+  const pathname = usePathname();
+  if (pathname === "/login" || pathname === "/sign-up") return null;
+
   return (
-    <div className="sidebar-container dark:bg-slate-800 bg-white">
-      <Sidebar aria-label="Sidebar with multi-level dropdown example" className="w-60">
-        <Sidebar.Items>
-          <Sidebar.ItemGroup>
-            {/* Dashboard Item */}
-            <Sidebar.Item href="/" icon={HiChartPie} className="text-gray-800 dark:text-white">
-              Dashboard
-            </Sidebar.Item>
-
-            {/* Add Product Collapse */}
-            <Sidebar.Collapse
-              icon={HiShoppingBag}
-              label="Add Product"
-              renderChevronIcon={(theme, open) => {
-                const IconComponent = open ? HiOutlineMinusSm : HiOutlinePlusSm;
+    <aside className="hidden lg:block w-60 shrink-0 border-r border-slate-200 bg-white">
+      <nav className="sticky top-0 space-y-6 p-4" aria-label="Main navigation">
+        {sections.map((section) => (
+          <div key={section.title}>
+            <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{section.title}</p>
+            <ul className="space-y-1">
+              {section.links.map(({ href, label, icon: Icon }) => {
+                const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
                 return (
-                  <IconComponent
-                    aria-hidden
-                    className={twMerge(theme.label.icon.open[open ? "on" : "off"], "text-gray-800 dark:text-white")}
-                  />
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                        active
+                          ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      }`}
+                    >
+                      <Icon size={20} className={active ? "text-indigo-600" : "text-slate-400"} />
+                      {label}
+                    </Link>
+                  </li>
                 );
-              }}
-            >
-              <Sidebar.Item href="/addBook" className="text-gray-800 dark:text-white">
-                Add Book
-              </Sidebar.Item>
-              <Sidebar.Item href="/addNotes" className="text-gray-800 dark:text-white">
-                Add Notes
-              </Sidebar.Item>
-            </Sidebar.Collapse>
-
-            {/* Own Product Collapse */}
-            <Sidebar.Collapse
-              icon={HiShoppingBag}
-              label="Own Product"
-              renderChevronIcon={(theme, open) => {
-                const IconComponent = open ? HiOutlineMinusSm : HiOutlinePlusSm;
-                return (
-                  <IconComponent
-                    aria-hidden
-                    className={twMerge(theme.label.icon.open[open ? "on" : "off"], "text-gray-800 dark:text-white")}
-                  />
-                );
-              }}
-            >
-              <Sidebar.Item href="/ownBook" className="text-gray-800 dark:text-white">
-                Own Book
-              </Sidebar.Item>
-              <Sidebar.Item href="/ownNotes" className="text-gray-800 dark:text-white">
-                Own Notes
-              </Sidebar.Item>
-            </Sidebar.Collapse>
-
-            {/* View Cart Item */}
-            <Sidebar.Item href="/addToCart" icon={HiShoppingBag} className="text-gray-800 dark:text-white">
-              View Cart
-            </Sidebar.Item>
-
-            {/* Profile Section */}
-            <Sidebar.Item href="/profile" icon={HiUser} className="text-gray-800 dark:text-white">
-              Profile
-            </Sidebar.Item>
-          </Sidebar.ItemGroup>
-        </Sidebar.Items>
-      </Sidebar>
-    </div>
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
   );
 }

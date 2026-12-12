@@ -1,10 +1,11 @@
+export const dynamic = "force-dynamic";
 import dbConnect from "@/lib/dbConnect";
 import { NextResponse } from "next/server";
 
 
 
 export async function GET() {
-    dbConnect();
+    await dbConnect();
     try {
         const response = NextResponse.json(
             {

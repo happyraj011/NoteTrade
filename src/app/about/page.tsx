@@ -1,104 +1,106 @@
-import React from "react";
-import { FaBook, FaUserFriends, FaRegLightbulb } from "react-icons/fa"; // Book, Users, and Idea icons
+import Image from "next/image";
+import Link from "next/link";
+import { FaBook, FaUserFriends, FaRegLightbulb } from "react-icons/fa";
+import { HiShieldCheck, HiFilter, HiDeviceMobile, HiCursorClick } from "react-icons/hi";
 
+export const metadata = {
+  title: "About - NoteTrade",
+  description: "NoteTrade makes textbooks and study notes affordable and easy to share.",
+};
+
+const pillars = [
+  { icon: FaBook, title: "Explore books & notes", text: "Browse textbooks and study notes listed by students, filtered by board and class." },
+  { icon: FaUserFriends, title: "Join the community", text: "Sell what you no longer need and help other students succeed." },
+  { icon: FaRegLightbulb, title: "Boost your learning", text: "Get the right material at an affordable price and stay ahead of the syllabus." },
+];
+
+const reasons = [
+  { icon: HiShieldCheck, title: "Secure payments", text: "Checkout is handled by Stripe, so your card details never touch our servers." },
+  { icon: HiFilter, title: "Find it fast", text: "Filter by board and class to get to the exact material you need." },
+  { icon: HiDeviceMobile, title: "Works on any device", text: "A responsive layout that feels right on phones, tablets and laptops." },
+  { icon: HiCursorClick, title: "Simple to sell", text: "Upload a cover, write a description, set a price, and you are live." },
+];
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-gradient-to-r from-blue-50 to-indigo-200">
-      <div className="max-w-6xl mx-auto px-8 py-16">
-        {/* Hero Section */}
-        <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-[#F06565] mb-6">
-            Welcome to NoteTrade 📚
+    <main className="mx-auto flex max-w-6xl flex-col gap-20 pb-16">
+      {/* Hero */}
+      <section className="relative mt-2 overflow-hidden rounded-3xl shadow-xl">
+        <Image
+          src="/images/bookstore.jpg"
+          alt="Shelves of books"
+          width={1000}
+          height={667}
+          priority
+          className="h-[360px] w-full object-cover md:h-[420px]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/85 via-slate-900/60 to-slate-900/20" />
+        <div className="absolute inset-0 flex flex-col justify-center px-8 text-white md:px-14">
+          <p className="text-sm font-semibold uppercase tracking-widest text-indigo-200">About us</p>
+          <h1 className="mt-3 max-w-xl text-4xl font-extrabold leading-tight md:text-5xl">
+            Knowledge should be easy to <span className="text-indigo-200">share</span>
           </h1>
-          <p className="text-lg text-gray-700 mb-6">
-            The easiest and most fun way to buy and sell textbooks and study notes.
-            Join the community of students, book enthusiasts, and knowledge seekers today!
+          <p className="mt-4 max-w-lg text-slate-200">
+            NoteTrade is the simple way for students to buy and sell textbooks and study notes.
           </p>
-          <a href="/book">
-            <button className="px-6 py-3 text-lg font-medium text-white bg-blue-600 rounded-lg shadow-lg hover:bg-blue-500 transition duration-300">
-              Get Started
-            </button>
-          </a>
-        </div>
-
-        {/* Mission Section */}
-        <div className="mt-16 text-center">
-          <h2 className="text-3xl font-semibold text-[#F06565] mb-4">
-            Our Mission
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            At <strong>NoteTrade</strong>, we believe that sharing knowledge should be easy, fun, and accessible. We strive to make textbooks and study materials available to everyone, everywhere, for an affordable price.
-          </p>
-        </div>
-
-        {/* Features Section */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-          {/* Feature 1 */}
-          <div className="flex flex-col items-center">
-            <FaBook className="text-4xl text-blue-600 mb-4" />
-            <h3 className="text-xl font-semibold">Explore Books</h3>
-            <p className="text-lg text-gray-600">
-              A huge collection of textbooks and study notes for all your learning needs.
-            </p>
-          </div>
-          {/* Feature 2 */}
-          <div className="flex flex-col items-center">
-            <FaUserFriends className="text-4xl text-blue-600 mb-4" />
-            <h3 className="text-xl font-semibold">Join the Community</h3>
-            <p className="text-lg text-gray-600">
-              Connect with fellow students and share notes to help each other succeed.
-            </p>
-          </div>
-          {/* Feature 3 */}
-          <div className="flex flex-col items-center">
-            <FaRegLightbulb className="text-4xl text-blue-600 mb-4" />
-            <h3 className="text-xl font-semibold">Boost Your Learning</h3>
-            <p className="text-lg text-gray-600">
-              Access notes and books to enhance your learning experience and stay ahead.
-            </p>
+          <div className="mt-6">
+            <Link href="/book" className="btn-primary">Get started</Link>
           </div>
         </div>
+      </section>
 
-        {/* Why Choose Us Section */}
-        <div className="mt-16 text-center">
-          <h2 className="text-3xl font-semibold text-[#F06565] mb-6">
-            Why NoteTrade?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 px-4">
-            <div className="space-y-4">
-              <p className="text-lg text-gray-600">
-                <strong>Secure Payments</strong> with PayPal and other trusted services.
-              </p>
-              <p className="text-lg text-gray-600">
-                <strong>Fast Delivery</strong> of digital files or physical copies right to your door.
-              </p>
+      {/* Mission */}
+      <section className="mx-auto max-w-3xl text-center">
+        <h2 className="text-3xl font-extrabold text-slate-900">Our <span className="brand-text">mission</span></h2>
+        <p className="mt-4 text-lg leading-relaxed text-slate-600">
+          We believe good study material should not be out of reach. Every year, perfectly useful books and
+          well-made notes sit unused on shelves while other students search for them. NoteTrade connects the two,
+          making learning resources available to everyone, everywhere, at a fair price.
+        </p>
+      </section>
+
+      {/* Pillars */}
+      <section className="grid gap-6 md:grid-cols-3">
+        {pillars.map(({ icon: Icon, title, text }) => (
+          <div key={title} className="surface p-7 text-center transition hover:-translate-y-1 hover:shadow-lg">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <Icon size={26} />
             </div>
-            <div className="space-y-4">
-              <p className="text-lg text-gray-600">
-                A <strong>Mobile-First Experience</strong> to access your books and notes anytime, anywhere.
-              </p>
-              <p className="text-lg text-gray-600">
-                <strong>Easy to Use</strong> interface for effortless browsing and buying.
-              </p>
-            </div>
+            <h3 className="mt-4 text-lg font-bold text-slate-900">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
           </div>
-        </div>
+        ))}
+      </section>
 
-        {/* Join Us Section */}
-        <div className="mt-16 text-center">
-          <p className="text-lg text-gray-700 mb-6">
-            Ready to explore? Join the community of book lovers and knowledge seekers. With NoteTrade, it’s never been easier to buy and sell your books and notes!
-          </p>
-          <a href="/notes">
-            <button className="px-6 py-3 text-lg font-medium text-white bg-blue-600 rounded-lg shadow-lg hover:bg-blue-500 transition duration-300">
-              Start Now
-            </button>
-          </a>
+      {/* Why NoteTrade */}
+      <section>
+        <h2 className="text-center text-3xl font-extrabold text-slate-900">Why NoteTrade?</h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {reasons.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="surface flex gap-4 p-6">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                <Icon size={24} />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">{text}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      
-    </div>
+      {/* CTA */}
+      <section className="rounded-3xl bg-slate-900 p-10 text-center text-white shadow-xl">
+        <h2 className="text-3xl font-extrabold">Ready to explore?</h2>
+        <p className="mx-auto mt-2 max-w-xl text-slate-300">
+          Find your next book or notes today, or list your own and start earning.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
+          <Link href="/notes" className="rounded-xl bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">Browse notes</Link>
+          <Link href="/addBook" className="rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Sell a book</Link>
+        </div>
+      </section>
+    </main>
   );
 }

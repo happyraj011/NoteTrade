@@ -29,11 +29,12 @@ export const config = {
     '/notes',
     '/ownBook',
     '/ownNotes',
-    '/NotesPage',
-    '/bookPage',
+    '/NotesPage/:path*',
+    '/bookPage/:path*',
     '/profile',
     '/addBook',
     '/addNotes',
     '/addToCart',
+    '/payment-success',
   ]
 }

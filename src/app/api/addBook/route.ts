@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 
 export async function POST(request:NextRequest) {
-  dbConnect();
+  await dbConnect();
   try {
     const reqBody=await request.json();
     if(!reqBody.boardName ||  !reqBody.className  ||  !reqBody.subjectName  ||  
@@ -22,7 +22,7 @@ export async function POST(request:NextRequest) {
 
     const user=await getDataFromToken(request);
 
-    const title=user+reqBody.boardName+reqBody.className+reqBody.subjectName+reqBody.edition;
+    const title=user+reqBody.boardName+reqBody.className+reqBody.subjectName+(reqBody.edition ?? '');
     const slug=title.split(' ').join('-').toLowerCase().replace(/[^a-zA-Z0-9-]/g, '');
     const newBook=new Book({
         ...reqBody,

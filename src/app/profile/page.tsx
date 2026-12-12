@@ -40,7 +40,7 @@ export default function Page() {
       setSuccess('Updated successfully!');
       console.log('Updated successfully', res.data);
     } catch (error: any) {
-      setError(error.response ? error.response.data : error.message);
+      setError(error.response?.data?.message || error.message);
       console.error('Error updating user:', error.response ? error.response.data : error.message);
     } finally {
       setLoading(false);
@@ -62,7 +62,7 @@ export default function Page() {
   }, []);
 
   return (
-    <div className="max-w-xl mx-auto p-6 w-full bg-blue-50">
+    <div className="max-w-xl mx-auto p-6 w-full bg-slate-100">
       <h1 className="my-6 text-center font-semibold text-3xl text-gray-800">Update Your Profile</h1>
       <Card className="shadow-md bg-white rounded-lg p-8">
         {error && <Alert color="failure">{error}</Alert>}
@@ -79,7 +79,7 @@ export default function Page() {
                 shadow
                 sizing="lg"
                 onChange={handleChange}
-                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 transition-all duration-300"
+                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-indigo-300 transition-all duration-300"
               />
               <TextInput
                 type="email"
@@ -90,7 +90,7 @@ export default function Page() {
                 shadow
                 sizing="lg"
                 onChange={handleChange}
-                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 transition-all duration-300"
+                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-indigo-300 transition-all duration-300"
               />
               <TextInput
                 type="password"
@@ -100,11 +100,11 @@ export default function Page() {
                 shadow
                 sizing="lg"
                 onChange={handleChange}
-                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 transition-all duration-300"
+                className="text-gray-900 bg-gray-50 border-2 border-gray-300 rounded-lg p-4 focus:ring-2 focus:ring-indigo-300 transition-all duration-300"
               />
               <Button
                 type="submit"
-                className="w-full py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-200"
+                className="w-full py-3 text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-all duration-200"
                 disabled={loading}
               >
                 {loading ? 'Updating...' : 'Update Profile'}

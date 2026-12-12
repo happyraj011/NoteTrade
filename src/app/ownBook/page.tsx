@@ -38,7 +38,7 @@ export default function Home() {
 
   
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between bg-gradient-to-r from-blue-50 via-gray-100 to-gray-200 p-8 sm:p-8">
+    <main className="flex min-h-screen flex-col items-center justify-between p-2 sm:p-4">
 
 <div className="flex flex-col gap-10 p-8 px-3 max-w-6xl mx-auto">
         <div className="max-w-6xl mx-auto p-3 flex flex-col gap-10 py-7">

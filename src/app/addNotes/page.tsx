@@ -2,13 +2,7 @@
 import { Alert, Button, FileInput, Select, TextInput } from "flowbite-react";
 import React, { useState, useEffect } from "react";
 import { CircularProgressbar } from "react-circular-progressbar";
-import {
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytesResumable,
-} from "firebase/storage";
-import { app } from "@/firebase.js";
+import { uploadImage } from "@/lib/uploadImage";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 
@@ -41,36 +35,22 @@ export default function Page() {
     }
     try {
       setError(null);
-      const storage = getStorage(app);
-      const fileName = `${new Date().getTime()}-${file.name}`;
-      const storageRef = ref(storage, fileName);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-
-      uploadTask.on(
-        "state_changed",
-        (snapshot) => {
-          const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          setProgress(Math.round(progress));
-        },
-        (error) => {
-          setError(`${type} upload failed`);
-          setProgress(null);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            setFormData((prev) => ({ ...prev, [type]: downloadURL }));
-            setProgress(null);
-          });
-        }
-      );
-    } catch (error) {
-      setError(`${type} upload failed`);
+      setProgress(0);
+      const url = await uploadImage(file, setProgress);
+      setFormData((prev) => ({ ...prev, [type]: url }));
+    } catch (error: any) {
+      setError(error.message || `${type} upload failed`);
+    } finally {
       setProgress(null);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!formData.image || !formData.certificate) return setPublishError("Please upload the image and certificate first");
+    if (!formData.boardName || formData.boardName === "uncategorised" || !formData.className || formData.className === "uncategorised")
+      return setPublishError("Please select board and class");
+    if (!formData.content) return setPublishError("Please write the notes content");
     try {
       const res = await fetch("/api/addNotes", {
         method: "POST",
@@ -157,9 +137,8 @@ export default function Page() {
           />
         </div>
 
-        <div className="flex gap-4 items-center justify-between border-4 border-teal-500 border-dotted p-3">
+        <div className="flex gap-4 items-center justify-between border-2 border-slate-300 border-dashed rounded-xl bg-white p-4">
           <FileInput
-            multiple
             accept="image/*"
             onChange={(e) => {
               if (e.target.files && e.target.files[0]) {
@@ -167,12 +146,7 @@ export default function Page() {
               }
             }}
           />
-          <Button
-            type="button"
-            gradientDuoTone="purpleToBlue"
-            size="sm"
-            outline
-            className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white"
+          <Button type="button" color="light" size="sm"
             onClick={() =>
               handleUpload(file, "image", setImageUploadProgress, setImageUploadError)
             }
@@ -201,9 +175,8 @@ export default function Page() {
           />
         )}
 
-        <div className="flex gap-4 items-center justify-between border-4 border-teal-500 border-dotted p-3">
+        <div className="flex gap-4 items-center justify-between border-2 border-slate-300 border-dashed rounded-xl bg-white p-4">
           <FileInput
-            multiple
             accept="image/*"
             onChange={(e) => {
               if (e.target.files && e.target.files[0]) {
@@ -211,12 +184,7 @@ export default function Page() {
               }
             }}
           />
-          <Button
-            type="button"
-            gradientDuoTone="purpleToBlue"
-            size="sm"
-            outline
-            className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white"
+          <Button type="button" color="light" size="sm"
             onClick={() =>
               handleUpload(certificate, "certificate", setCertificateUploadProgress, setImageUploadError)
             }
@@ -256,9 +224,9 @@ export default function Page() {
 
         {publishError && <Alert color="failure">{publishError}</Alert>}
 
-        <Button type="submit" gradientDuoTone="purpleToBlue">
+        <button type="submit" className="btn-primary">
           Publish
-        </Button>
+        </button>
       </form>
     </div>
   );

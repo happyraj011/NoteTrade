@@ -8,15 +8,11 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'www.shutterstock.com',
+        hostname: 'res.cloudinary.com',
       },
       {
         protocol: 'https',
-        hostname: 'randomuser.me',
-      },
-      {
-        protocol: 'https',
-        hostname: 'firebasestorage.googleapis.com', // Add Firebase domain here
+        hostname: 'firebasestorage.googleapis.com', // images uploaded before the Cloudinary switch
       },
     ],
   },

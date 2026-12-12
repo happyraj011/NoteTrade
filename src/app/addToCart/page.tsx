@@ -64,7 +64,7 @@ const CartPage: React.FC = () => {
 
   return (
     <div className="container mx-auto p-6 max-w-7xl">
-      <h1 className="text-4xl font-semibold text-center mb-8 text-gray-900">Your Cart</h1>
+      <h1 className="text-4xl font-semibold text-center mb-8 text-slate-900">Your Cart</h1>
       {Object.keys(cartItems).length === 0 ? (
         <p className="text-center text-xl text-gray-600">Your cart is empty.</p>
       ) : (
@@ -76,7 +76,7 @@ const CartPage: React.FC = () => {
             return (
               <Card
                 key={itemCode}
-                className="bg-white p-6 rounded-lg shadow-xl border border-gray-300"
+                className="rounded-2xl border border-slate-200 shadow-sm"
               >
                 <div className="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-6">
                   <div className="flex-shrink-0 w-full md:w-1/4">
@@ -89,31 +89,31 @@ const CartPage: React.FC = () => {
                     />
                   </div>
                   <div className="flex-1">
-                    <h2 className="text-2xl font-medium text-gray-900">{item.subjectName}</h2>
+                    <h2 className="text-2xl font-medium text-slate-900">{item.subjectName}</h2>
                     <p className="text-gray-600">
                       Board: {item.boardName}, Class: {item.className}, Type: {item.type}
                     </p>
-                    <p className="text-xl font-semibold text-gray-900">Price: Rs {item.price}</p>
+                    <p className="text-xl font-semibold text-slate-900">Price: Rs {item.price}</p>
                     <p className="text-lg text-gray-600">Quantity: {item.qty}</p>
                     <div className="flex space-x-4 mt-4">
                       <Button
-                        color="red"
+                        color="light"
                         onClick={() => removeFromCart(itemCode, 1)}
-                        className="flex-1 bg-red-500 hover:bg-red-600 text-white"
+                        className="flex-1"
                       >
                         Remove 1
                       </Button>
                       <Button
-                        color="gray"
+                        color="light"
                         onClick={() => removeFromCart(itemCode, item.qty)}
-                        className="flex-1 bg-gray-500 hover:bg-gray-600 text-white"
+                        className="flex-1"
                       >
                         Remove All
                       </Button>
                     </div>
                     <Link
                       href={articleLink}
-                      className="mt-4 inline-block bg-gray-300 text-gray-900 text-sm font-medium rounded-md px-6 py-3 hover:bg-gray-400"
+                      className="mt-4 inline-block bg-gray-300 text-slate-900 text-sm font-medium rounded-md px-6 py-3 hover:bg-gray-400"
                     >
                       Read Article
                     </Link>
@@ -123,26 +123,26 @@ const CartPage: React.FC = () => {
             );
           })}
           <div className="text-right mt-6 space-y-4">
-            <h2 className="text-3xl font-semibold text-gray-900">Subtotal: Rs {subTotal}</h2>
+            <h2 className="text-3xl font-semibold text-slate-900">Subtotal: Rs {subTotal}</h2>
             <div className="flex justify-end space-x-4 mt-6">
               <Button
-                color="red"
+                color="light"
                 onClick={clearCart}
-                className="px-6 py-3 text-lg bg-red-600 hover:bg-red-700 transition-colors duration-300"
+                className="px-6 py-3 text-lg"
               >
                 Clear Cart
               </Button>
               <Button
-                color="blue"
+                color="light"
                 onClick={paymentMethod}
-                className="px-6 py-3 text-lg bg-blue-600 hover:bg-blue-700 transition-colors duration-300"
+                className="px-6 py-3 text-lg"
               >
                 Pay with PayPal
               </Button>
               <Button
                 color="dark"
                 onClick={handleStripePayment}
-                className="px-6 py-3 text-lg bg-gray-800 hover:bg-gray-900 transition-colors duration-300"
+                className="px-6 py-3 text-lg bg-indigo-600 hover:bg-indigo-700"
               >
                 Pay with Stripe
               </Button>

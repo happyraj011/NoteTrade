@@ -1,135 +1,94 @@
-import { Card, Avatar, AvatarGroup } from "flowbite-react"; // Imported Avatar from Flowbite
 import Image from "next/image";
-import Head from "next/head";
 import Link from "next/link";
 import { FaBook } from "react-icons/fa";
+import { HiBookOpen, HiDocumentText, HiShieldCheck, HiCurrencyRupee, HiSearch, HiUpload } from "react-icons/hi";
+
+const steps = [
+  { icon: HiSearch, title: "Find what you need", text: "Filter textbooks and notes by board and class in seconds." },
+  { icon: HiCurrencyRupee, title: "Pay securely", text: "Add items to your cart and check out with Stripe." },
+  { icon: HiUpload, title: "Sell your own", text: "Upload your books or toppers' notes and set your price." },
+];
 
 export default function Home() {
   return (
-    <>
-      <Head>
-        <title>NoteTrade - Explore Our Collection 📚</title>
-        <meta
-          name="description"
-          content="Discover the best prices for buying and selling textbooks. Explore our exclusive authors and trending books today!"
-        />
-      </Head>
-
-      <main className="flex flex-col min-h-screen bg-[#C8DDFC] overflow-hidden">
-        {/* Hero Section */}
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between px-8 md:px-16 lg:px-24 py-12 bg-white">
-          {/* Left Text Section */}
-          <div className="lg:w-1/2 text-center lg:text-left">
-            {/* Custom Logo */}
-            <Link href="/" className="flex items-center space-x-4 group mb-4">
-              <FaBook
-                className="text-indigo-500 group-hover:text-pink-500 transition-colors duration-300"
-                size={48}
-              />
-              <span
-                className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-orange-500 via-yellow-400 to-red-500 
-                bg-clip-text text-transparent group-hover:bg-gradient-to-r 
-                group-hover:from-purple-500 group-hover:via-pink-500 group-hover:to-indigo-500 
-                transition-all duration-300"
-              >
-                Note<span className="font-extrabold">Trade</span>
-              </span>
-            </Link>
-
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-800">
-              Explore Our Collection 📚
-            </h1>
-            <p className="mt-4 text-lg text-gray-600">
-              Discover the best prices for buying and selling textbooks. Explore
-              our exclusive authors and trending books today!
-            </p>
-            {/* Dynamic Explore Button */}
-            <Link href="/notes">
-              <button className="mt-6 px-6 py-3 text-lg font-medium text-white bg-blue-600 rounded-lg shadow-lg hover:bg-blue-500 transition duration-300">
-                Explore Now
-              </button>
-            </Link>
-          </div>
-
-          {/* Right Image Section */}
-          <div className="lg:w-1/2 flex justify-center mt-8 lg:mt-0">
-            <Image
-              src="https://www.shutterstock.com/shutterstock/photos/1409900939/display_1500/stock-vector-cool-flat-design-illustration-on-book-lovers-reading-books-sitting-lying-and-standing-next-to-a-1409900939.jpg"
-              alt="Reading Character"
-              width={400}
-              height={400}
-              className="object-contain"
-              priority
-            />
+    <main className="mx-auto flex max-w-6xl flex-col gap-20 pb-16">
+      {/* Hero */}
+      <section className="grid items-center gap-10 pt-6 lg:grid-cols-2">
+        <div className="text-center lg:text-left">
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-semibold text-indigo-600 ring-1 ring-indigo-100">
+            <FaBook /> Student book &amp; notes marketplace
+          </span>
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-6xl">
+            Buy, sell and share <span className="brand-text">study material</span>
+          </h1>
+          <p className="mt-5 text-lg text-slate-600">
+            Discover the best prices on textbooks and exam notes, or earn by selling yours to students who need them.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
+            <Link href="/book" className="btn-primary">Browse books</Link>
+            <Link href="/notes" className="btn-secondary">Browse notes</Link>
           </div>
         </div>
 
-        {/* Cards for Featured Sections */}
-        <div className="flex flex-col md:flex-row justify-center gap-8 px-8 py-12 bg-white">
-          {/* Featured Author Card */}
-          <Card className="shadow-2xl border border-gray-200 w-full md:w-1/2 xl:w-1/3">
-            <div className="flex-shrink-0 overflow-hidden rounded-lg">
-              <Image
-                src="https://www.shutterstock.com/shutterstock/photos/2443786189/display_1500/stock-vector-bookstore-shop-exterior-and-woman-books-shop-brick-building-education-or-library-market-books-in-2443786189.jpg"
-                alt="Exclusive Author"
-                width={300}
-                height={200}
-                className="object-cover rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-                loading="lazy"
-              />
+        <div className="relative">
+          <div className="absolute -inset-4 -z-10 rotate-3 rounded-3xl bg-indigo-100 blur-sm" />
+          <Image
+            src="/images/hero.jpg"
+            alt="Library shelves full of books"
+            width={600}
+            height={554}
+            priority
+            className="h-[360px] w-full rounded-3xl object-cover shadow-2xl md:h-[440px]"
+          />
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="grid gap-6 md:grid-cols-2">
+        {[
+          { href: "/book", img: "/images/bookstore.jpg", icon: HiBookOpen, title: "Textbooks", text: "Second-hand and new books for every board and class." },
+          { href: "/notes", img: "/images/trending.jpg", icon: HiDocumentText, title: "Notes", text: "Handwritten and topper notes, with certificates." },
+        ].map(({ href, img, icon: Icon, title, text }) => (
+          <Link key={href} href={href} className="group relative block h-72 overflow-hidden rounded-3xl shadow-lg">
+            <Image src={img} alt={title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
+            <div className="absolute bottom-0 p-6 text-white">
+              <Icon size={28} className="mb-2 text-indigo-200" />
+              <h2 className="text-2xl font-bold">{title}</h2>
+              <p className="mt-1 text-sm text-slate-200">{text}</p>
+              <span className="mt-3 inline-block text-sm font-semibold text-indigo-200 group-hover:underline">Explore →</span>
             </div>
-            <div className="flex-1 flex flex-col justify-center p-4 text-center">
-              <h2 className="text-lg md:text-xl font-semibold">
-                Our Exclusive Author
-              </h2>
-              <div className="flex justify-center items-center mt-4">
-                <AvatarGroup>
-                  <Avatar
-                    img="https://randomuser.me/api/portraits/men/1.jpg"
-                    rounded
-                    stacked
-                  />
-                  <Avatar
-                    img="https://randomuser.me/api/portraits/women/2.jpg"
-                    rounded
-                    stacked
-                  />
-                  <Avatar
-                    img="https://randomuser.me/api/portraits/men/3.jpg"
-                    rounded
-                    stacked
-                  />
-                  <Avatar.Counter total={5} href="#" />
-                </AvatarGroup>
+          </Link>
+        ))}
+      </section>
+
+      {/* How it works */}
+      <section>
+        <h2 className="text-center text-3xl font-extrabold text-slate-900">How NoteTrade works</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map(({ icon: Icon, title, text }, i) => (
+            <div key={title} className="surface p-6 text-center transition hover:-translate-y-1 hover:shadow-lg">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                <Icon size={28} />
               </div>
-              <p className="mt-4">More than 5k books</p>
+              <p className="mt-4 text-xs font-bold uppercase tracking-widest text-indigo-600">Step {i + 1}</p>
+              <h3 className="mt-1 text-lg font-bold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{text}</p>
             </div>
-          </Card>
-
-          {/* Trending Books Card */}
-          <Card className="shadow-2xl border border-gray-200 w-full md:w-1/2 xl:w-1/3">
-            <div className="flex-shrink-0 overflow-hidden rounded-lg">
-              <Image
-                src="https://www.shutterstock.com/shutterstock/photos/1939922722/display_1500/stock-vector-the-girl-is-holding-a-huge-stack-of-books-bibliopole-and-bibliomania-a-type-of-mania-1939922722.jpg"
-                alt="Trending Books"
-                width={300}
-                height={200}
-                className="object-cover rounded-lg transition-all duration-300 ease-in-out hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-            <div className="flex-1 flex flex-col justify-center p-4 text-center">
-              <h2 className="text-lg md:text-xl font-semibold">
-                Trending Books
-              </h2>
-              <p>Explore trending books of this week</p>
-              <button className="mt-4 px-6 py-2 bg-[#f06565] text-white font-semibold rounded-lg shadow-md hover:bg-[#d9534f] transition-colors duration-300 ease-in-out">
-                View More
-              </button>
-            </div>
-          </Card>
+          ))}
         </div>
-      </main>
-    </>
+      </section>
+
+      {/* CTA */}
+      <section className="rounded-3xl bg-slate-900 p-10 text-center text-white shadow-xl">
+        <HiShieldCheck size={36} className="mx-auto text-indigo-200" />
+        <h2 className="mt-3 text-3xl font-extrabold">Have books or notes to sell?</h2>
+        <p className="mx-auto mt-2 max-w-xl text-slate-300">List them in a minute and reach students looking for exactly what you have.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
+          <Link href="/addBook" className="rounded-xl bg-white px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-100">Add a book</Link>
+          <Link href="/addNotes" className="rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Add notes</Link>
+        </div>
+      </section>
+    </main>
   );
 }

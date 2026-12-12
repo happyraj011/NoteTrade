@@ -53,6 +53,7 @@ export default function LoginPage() {
 
       setLoading(false);
       router.push('/');
+      router.refresh();
     } catch (error) {
       setErrorMessage('An error occurred. Please try again later.');
       setLoading(false);
@@ -62,18 +63,18 @@ export default function LoginPage() {
   return (
    <div className="min-h-screen flex flex-col">
     
-      <main className="flex flex-1 items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+      <main className="flex flex-1 items-center justify-center bg-transparent text-gray-900">
         <div className="flex flex-col md:flex-row items-center max-w-4xl mx-auto gap-6 p-6">
           {/* Branding Section */}
           <div className="text-center md:text-left space-y-4">
             <div className="flex items-center justify-center md:justify-start space-x-3">
               <FaBook className="text-indigo-500" size={48} />
-              <span className="text-4xl font-bold bg-gradient-to-r from-orange-500 via-yellow-400 to-red-500 text-transparent bg-clip-text">
+              <span className="text-4xl font-bold text-indigo-600">
                 NoteTrade
               </span>
             </div>
             <p className="text-lg text-gray-600 dark:text-gray-300">
-              Sign up with your email and password to access NoteTrade.
+              Log in to buy, sell and manage your study material.
             </p>
           </div>
 
@@ -112,7 +113,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2 px-4 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg hover:from-purple-500 hover:to-indigo-500 transition"
+                className="w-full py-2 px-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition font-semibold"
               >
                 {loading ? (
                   <div className="flex items-center justify-center space-x-2">

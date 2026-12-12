@@ -32,7 +32,7 @@ export default function RootLayout({
             <Sidebar />
             
             {/* Content Area */}
-            <div className="flex-1 p-6">
+            <div className="min-w-0 flex-1 p-4 md:p-6">
               <CartProvider>
                 {children}
               </CartProvider>

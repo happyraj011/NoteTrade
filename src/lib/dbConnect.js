@@ -4,7 +4,7 @@ const MONGODB_URI = process.env.MONGO_URI;
 
 if (!MONGODB_URI) {
     throw new Error(
-        'Please define the MONGODB_URI environment variable inside .env.local',
+        'Please define the MONGO_URI environment variable inside .env',
     );
 }
 
@@ -22,7 +22,7 @@ async function dbConnect() {
     }
     if (!cached.promise) {
         const opts = {
-            bufferCommands: false,
+            serverSelectionTimeoutMS: 8000,
         };
         cached.promise = mongoose.connect(MONGODB_URI, opts).then(mongoose => {
             console.log('Db connected');
@@ -38,11 +38,8 @@ async function dbConnect() {
         };
     } catch (e) {
         cached.promise = null;
-        return {
-            success: false,
-            message: "Connection error",
-            status: 500 
-        };
+        console.error("Db connection error", e);
+        throw new Error("Database connection failed");
     }
 }
 export default dbConnect;

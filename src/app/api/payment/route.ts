@@ -29,8 +29,8 @@ export async function POST(req: NextRequest) {
         payment_method: 'paypal',
       },
       redirect_urls: {
-        return_url: '/payment-success',
-        cancel_url: '/addToCart',
+        return_url: `${req.headers.get('origin') || 'http://localhost:3000'}/payment-success`,
+        cancel_url: `${req.headers.get('origin') || 'http://localhost:3000'}/addToCart`,
       },
       transactions: [
         {

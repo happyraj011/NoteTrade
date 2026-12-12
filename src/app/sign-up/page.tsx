@@ -40,12 +40,14 @@ export default function Page() {
       const data = await res.json();
 
       if (data.success === false) {
+        setLoading(false);
         return setErrorMessage(data.message);
       }
 
       setLoading(false);
       if (res.ok) {
-        router.push('/login');
+        router.push('/');
+        router.refresh();
       }
     } catch (error: any) {
       setErrorMessage(error.message);
@@ -56,21 +58,18 @@ export default function Page() {
   return (
     <div className="min-h-screen flex flex-col">
 
-<main className="flex flex-1 items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+<main className="flex flex-1 items-center justify-center bg-transparent text-gray-900">
 
 <div className="flex flex-col md:flex-row items-center max-w-4xl mx-auto gap-6 p-6">
         {/* Left Section */}
         <div className="flex-1">
           <Link href="/" className="flex items-center space-x-4 group">
             <FaBook
-              className="text-indigo-500 group-hover:text-pink-500 transition-colors duration-300"
+              className="text-indigo-600 group-hover:text-indigo-600 transition-colors duration-300"
               size={48} // Enlarged size
             />
             <span
-              className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-orange-500 via-yellow-400 to-red-500 
-              bg-clip-text text-transparent group-hover:bg-gradient-to-r 
-              group-hover:from-purple-500 group-hover:via-pink-500 group-hover:to-indigo-500 
-              transition-all duration-300"
+              className="text-2xl sm:text-4xl font-bold text-indigo-600 transition-colors duration-300 group-hover:text-indigo-500"
             >
               Note<span className="font-extrabold">Trade</span>
             </span>
@@ -128,10 +127,7 @@ export default function Page() {
             </div>
 
             <button
-              className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-orange-500 via-yellow-500 to-red-500 
-              text-white font-medium shadow-lg hover:from-purple-500 hover:via-pink-500 hover:to-indigo-500 
-              transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 
-              focus:ring-purple-300 disabled:opacity-50"
+              className="w-full py-3 px-4 bg-indigo-600 text-white font-semibold shadow-sm hover:bg-indigo-700 transition focus:outline-none focus:ring-4 focus:ring-indigo-200 disabled:opacity-50"
               type="submit"
               disabled={loading}
             >

@@ -2,8 +2,7 @@
 import { Alert, Button, FileInput, Select, TextInput } from "flowbite-react";
 import React, { useState } from "react";
 import { CircularProgressbar } from "react-circular-progressbar";
-import { getDownloadURL, getStorage, ref, uploadBytesResumable } from "firebase/storage";
-import { app } from "@/firebase.js";
+import { uploadImage } from "@/lib/uploadImage";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import "react-circular-progressbar/dist/styles.css";
@@ -23,44 +22,28 @@ export default function Page() {
     const router = useRouter();
 
     const handleUploadImage = async () => {
+        if (!file) {
+            setImageUploadError("Please select an image");
+            return;
+        }
         try {
-            if (!file) {
-                setImageUploadError("Please select an image");
-                return;
-            }
             setImageUploadError(null);
-            const storage = getStorage(app);
-            const fileName = new Date().getTime() + "-" + file.name;
-            const storageRef = ref(storage, fileName);
-            const uploadTask = uploadBytesResumable(storageRef, file);
-
-            uploadTask.on(
-                "state_changed",
-                (snapshot) => {
-                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                    setImageUploadProgress(Number(progress.toFixed(0)));
-                },
-                (error) => {
-                    setImageUploadError("Image upload failed");
-                    setImageUploadProgress(null);
-                },
-                () => {
-                    getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-                        setImageUploadError(null);
-                        setImageUploadProgress(null);
-                        setFormData({ ...formData, image: downloadURL });
-                    });
-                }
-            );
-        } catch (error) {
-            setImageUploadError("Image upload failed");
+            setImageUploadProgress(0);
+            const url = await uploadImage(file, setImageUploadProgress);
+            setFormData((prev) => ({ ...prev, image: url }));
+        } catch (error: any) {
+            setImageUploadError(error.message || "Image upload failed");
+        } finally {
             setImageUploadProgress(null);
-            console.error(error);
         }
     };
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (!formData.image) return setPublishError("Please upload an image first");
+        if (!formData.boardName || formData.boardName === "uncategorised" || !formData.className || formData.className === "uncategorised")
+            return setPublishError("Please select board and class");
+        if (!formData.content) return setPublishError("Please write the book description");
         try {
             const res = await fetch("/api/addBook", {
                 method: "POST",
@@ -147,9 +130,8 @@ export default function Page() {
                     />
                 </div>
 
-                <div className="flex gap-4 items-center justify-between border-4 border-teal-500 border-dotted p-3">
+                <div className="flex gap-4 items-center justify-between border-2 border-slate-300 border-dashed rounded-xl bg-white p-4">
                     <FileInput
-                        multiple
                         accept="image/*"
                         onChange={(e) => {
                             if (e.target.files && e.target.files[0]) {
@@ -157,12 +139,7 @@ export default function Page() {
                             }
                         }}
                     />
-                    <Button
-                        type="button"
-                        gradientDuoTone="purpleToBlue"
-                        size="sm"
-                        outline
-                        className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white"
+                    <Button type="button" color="light" size="sm"
                         onClick={handleUploadImage}
                         disabled={imageUploadProgress !== null}
                     >
@@ -199,13 +176,9 @@ export default function Page() {
                     }}
                 />
 
-                <Button
-                    type="submit"
-                    gradientDuoTone="purpleToPink"
-                    className="px-2 py-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-lg text-white"
-                >
+                <button type="submit" className="btn-primary">
                     Publish
-                </Button>
+                </button>
 
                 {publishError && <Alert color="failure">{publishError}</Alert>}
             </form>

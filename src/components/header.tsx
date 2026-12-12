@@ -43,14 +43,14 @@ export default function Header() {
         const res = await axios.get("/api/user");
         setData(res.data.data);
       } catch (error) {
-        console.error("Failed to fetch user data:", error);
+        setData(null);
       } finally {
         setLoading(false);
       }
     };
 
     fetchUserData();
-  }, []);
+  }, [pathname]);
 
   const logout = async () => {
     try {
@@ -63,14 +63,11 @@ export default function Header() {
   };
 
   return (
-    <Navbar className="border-b-2 py-4">
+    <Navbar className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 py-3 backdrop-blur">
       <Link href="/" className="flex items-center space-x-2 group">
-        <FaBook className="text-indigo-500 group-hover:text-pink-500 transition-colors duration-300" size={24} />
+        <FaBook className="text-indigo-600 group-hover:text-indigo-600 transition-colors duration-300" size={24} />
         <span
-          className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-orange-500 via-yellow-400 to-red-500 
-             bg-clip-text text-transparent group-hover:bg-gradient-to-r 
-             group-hover:from-purple-500 group-hover:via-pink-500 group-hover:to-indigo-500 
-             transition-all duration-300"
+          className="text-lg sm:text-2xl font-bold text-indigo-600 transition-colors duration-300 group-hover:text-indigo-500"
         >
           Note<span className="font-extrabold">Trade</span>
         </span>
@@ -85,7 +82,7 @@ export default function Header() {
           <UserDropdown user={data} logout={logout} router={router} />
         ) : (
           <Link href="/login">
-            <Button gradientDuoTone="purpleToBlue" outline>
+            <Button color="light">
               Sign In
             </Button>
           </Link>

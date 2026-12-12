@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import dbConnect from "@/lib/dbConnect";
 import Book from "@/model/books";
 import { NextRequest, NextResponse } from "next/server";

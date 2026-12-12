@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import bcryptjs from 'bcryptjs';
 import { getDataFromToken } from '@/helpers/getDataFromToken';
 import User from '@/model/User';
+import dbConnect from '@/lib/dbConnect';
 
 export async function PUT(request: NextRequest) {
   try {
+    await dbConnect();
     const body = await request.json();
    
    
@@ -30,11 +32,13 @@ export async function PUT(request: NextRequest) {
     const updateUser = await User.findByIdAndUpdate(
       id,
       {
-        $set: {
-          username: body.username,
-          email: body.email,
-          password: body.password,
-        },
+        $set: Object.fromEntries(
+          Object.entries({
+            username: body.username,
+            email: body.email,
+            password: body.password,
+          }).filter(([, v]) => v !== undefined && v !== '')
+        ),
       },
       { new: true }
     );

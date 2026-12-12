@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import dbConnect from "@/lib/dbConnect";
 import Note from "@/model/notes";
 import { NextRequest, NextResponse } from "next/server";
@@ -5,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request:NextRequest) {
      try {
-        dbConnect();
+        await dbConnect();
         const product=await Note.aggregate([
             {
                 $sort:{
