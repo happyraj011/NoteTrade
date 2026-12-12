@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { getDataFromToken } from "@/helpers/getDataFromToken";
 import dbConnect from "@/lib/dbConnect";
 import User from "@/model/User";
